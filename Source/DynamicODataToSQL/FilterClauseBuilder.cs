@@ -86,6 +86,12 @@ public class FilterClauseBuilder(Query query, bool tryToParseDates) : QueryNodeV
                 if (right.Kind == QueryNodeKind.Constant)
                 {
                     var value = GetConstantValue(right);
+                    if (op == "=" && value == "")
+                    {
+                        op = "IS";
+                        value = "NULL";
+                    }
+
                     if (left.Kind == QueryNodeKind.SingleValueFunctionCall)
                     {
                         var functionNode = left as SingleValueFunctionCallNode;
@@ -133,20 +139,21 @@ public class FilterClauseBuilder(Query query, bool tryToParseDates) : QueryNodeV
         // managing case where there is toupper or tolower function call inside first parameter
         (caseSensitive, columnName) = GetInnerFunctionCallParameterColumn(nodes, caseSensitive, columnName);
 
+        var value = Convert.ToString(GetConstantValue(nodes[1]), CultureInfo.InvariantCulture);
+
         switch (nodeIn.Name.ToLowerInvariant())
         {
             case "contains":
-                return _query.WhereContains(columnName, (string)GetConstantValue(nodes[1]), caseSensitive);
+                return _query.WhereContains(columnName, value, caseSensitive);
 
             case "endswith":
-                return _query.WhereEnds(columnName, (string)GetConstantValue(nodes[1]), caseSensitive);
+                return _query.WhereEnds(columnName, value, caseSensitive);
 
             case "startswith":
-                return _query.WhereStarts(columnName, (string)GetConstantValue(nodes[1]), caseSensitive);
+                return _query.WhereStarts(columnName, value, caseSensitive);
 
             case "matchespattern":
-                var value = ((string)GetConstantValue(nodes[1]))
-                    .Replace(".*", "%");
+                value = value?.Replace(".*", "%");
 
                 if (value.StartsWith("%5E", StringComparison.InvariantCulture))
                 {
