@@ -28,7 +28,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string tableName,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true)
+        bool tryToParseDates = false)
     {
         var query = BuildSqlKataQuery(tableName, odataQuery, count, tryToParseDates);
         return CompileSqlKataQuery(query);
@@ -38,7 +38,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string tableName,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true)
+        bool tryToParseDates = false)
     {
         var query = BuildSqlKataQueryFilterOnly(tableName, odataQuery, count, tryToParseDates);
         var ConvertedQuery = CompileSqlKataQuery(query);
@@ -58,7 +58,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string tableName,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true) => BuildSqlKataQuery(tableName, odataQuery, count, tryToParseDates);
+        bool tryToParseDates = false) => BuildSqlKataQuery(tableName, odataQuery, count, tryToParseDates);
 
 
 
@@ -66,7 +66,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string rawSql,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true)
+        bool tryToParseDates = false)
     {
         var query = BuildSqlKataQueryFromRawSql(rawSql, odataQuery, count, tryToParseDates);
         return CompileSqlKataQuery(query);
@@ -76,7 +76,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string rawSql,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true)
+        bool tryToParseDates = false)
     {
         var query = BuildSqlKataQuery("placeholder", odataQuery, count, tryToParseDates);
 
@@ -162,7 +162,7 @@ public class ODataToSqlConverter(IEdmModelBuilder edmModelBuilder, Compiler sqlC
         string rawSql,
         IDictionary<string, string> odataQuery,
         bool count = false,
-        bool tryToParseDates = true) => BuildSqlKataQueryFromRawSql(rawSql, odataQuery, count, tryToParseDates);
+        bool tryToParseDates = false) => BuildSqlKataQueryFromRawSql(rawSql, odataQuery, count, tryToParseDates);
 
 
     private Query BuildSqlKataQueryFromRawSql(
